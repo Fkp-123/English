@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专业英语词汇</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            min-width: 150px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .control-panel {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .study-area {
+            flex: 2;
+            min-width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .mode-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .mode-btn {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mode-btn:hover {
+            background: #e9f7fe;
+            border-color: #3498db;
+        }
+        
+        .mode-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+        
+        .mode-btn i {
+            font-size: 1.2rem;
+        }
+        
+        .difficulty-selector {
+            margin-bottom: 25px;
+        }
+        
+        .difficulty-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .difficulty-btn {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .difficulty-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .difficulty-btn.active {
+            background: #2ecc71;
+            color: white;
+            border-color: #27ae60;
+        }
+        
+        .settings-section {
+            margin-bottom: 25px;
+        }
+        
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #3498db;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .progress-section {
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #2ecc71;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .word-display {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .word {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .plural-indicator {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .hint {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            min-height: 30px;
+        }
+        
+        .input-area {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.3rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        .answer-input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .submit-btn {
+            background: #3498db;
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+        
+        .hint-btn {
+            background: #f1c40f;
+            color: #333;
+        }
+        
+        .hint-btn:hover {
+            background: #f39c12;
+        }
+        
+        .next-btn {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .next-btn:hover {
+            background: #27ae60;
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        .correct {
+            background: #d5edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .word-list {
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        .word-item {
+            padding: 10px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .word-item:last-child {
+            border-bottom: none;
+        }
+        
+        .word-en {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .word-plural {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .word-cn {
+            color: #7f8c8d;
+        }
+        
+        .flashcard {
+            width: 300px;
+            height: 200px;
+            perspective: 1000px;
+            margin: 0 auto 30px;
+            cursor: pointer;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .flashcard-front {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .flashcard-back {
+            background-color: #2ecc71;
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-plural {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quiz-option {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .quiz-option:hover {
+            background: #e9ecef;
+        }
+        
+        .quiz-option.correct-answer {
+            background: #d5edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .quiz-option.wrong-answer {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .word {
+                font-size: 2.2rem;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>专业英语词汇</h1>
+            <p class="subtitle">从您上传的PDF中提取的单词和短语，多种学习模式助您高效记忆</p>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="total-words">0</div>
+                    <div class="stat-label">总词汇量</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="mastered-words">0</div>
+                    <div class="stat-label">已掌握</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="today-count">0</div>
+                    <div class="stat-label">今日学习</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="accuracy">0%</div>
+                    <div class="stat-label">正确率</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="control-panel">
+                <h2 class="section-title">学习模式</h2>
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="cn-to-en">
+                        <i class="fas fa-language"></i>
+                        <span>中文 → 英文</span>
+                    </button>
+                    <button class="mode-btn" data-mode="en-to-cn">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>英文 → 中文</span>
+                    </button>
+                    <button class="mode-btn" data-mode="flashcard">
+                        <i class="far fa-id-card"></i>
+                        <span>闪卡模式</span>
+                    </button>
+                    <button class="mode-btn" data-mode="quiz">
+                        <i class="far fa-question-circle"></i>
+                        <span>选择题模式</span>
+                    </button>
+                </div>
+                
+                <h2 class="section-title">难度选择</h2>
+                <div class="difficulty-selector">
+                    <div class="difficulty-btns">
+                        <button class="difficulty-btn active" data-difficulty="all">全部词汇</button>
+                        <button class="difficulty-btn" data-difficulty="easy">基础词汇</button>
+                        <button class="difficulty-btn" data-difficulty="medium">进阶词汇</button>
+                        <button class="difficulty-btn" data-difficulty="hard">专业词汇</button>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">学习设置</h2>
+                <div class="settings-section">
+                    <div class="settings-item">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="plural-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>包含单复数词汇练习</span>
+                    </div>
+                    <div class="settings-item">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="show-plural-hint">
+                            <span class="slider"></span>
+                        </label>
+                        <span>显示单复数提示</span>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">学习进度</h2>
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progress-text">0% 已掌握</span>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">词汇列表</h2>
+                <div class="word-list" id="word-list">
+                    <!-- 词汇列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <div class="study-area">
+                <h2 class="section-title" id="study-mode-title">中文 → 英文</h2>
+                
+                <!-- 中文→英文和英文→中文模式 -->
+                <div id="translation-mode" class="word-display">
+                    <div class="word" id="question-word">请选择学习模式开始</div>
+                    <div class="plural-indicator" id="plural-indicator"></div>
+                    <div class="hint" id="hint-text"></div>
+                    <div class="input-area">
+                        <input type="text" class="answer-input" id="answer-input" placeholder="输入答案..." disabled>
+                        <div class="button-group">
+                            <button class="action-btn submit-btn" id="submit-btn" disabled>提交答案</button>
+                            <button class="action-btn hint-btn" id="hint-btn">显示提示</button>
+                            <button class="action-btn next-btn" id="next-btn" disabled>下一个</button>
+                        </div>
+                    </div>
+                    <div class="result" id="result-message"></div>
+                </div>
+                
+                <!-- 闪卡模式 -->
+                <div id="flashcard-mode" class="word-display hidden">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front" id="flashcard-front">
+                                点击卡片开始
+                            </div>
+                            <div class="flashcard-back" id="flashcard-back">
+                                背面
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plural-indicator" id="flashcard-plural-indicator"></div>
+                    <div class="hint" id="flashcard-hint">点击卡片翻转查看释义</div>
+                    <div class="button-group">
+                        <button class="action-btn hint-btn" id="flashcard-hint-btn">显示提示</button>
+                        <button class="action-btn next-btn" id="flashcard-next-btn">下一个</button>
+                    </div>
+                </div>
+                
+                <!-- 选择题模式 -->
+                <div id="quiz-mode" class="word-display hidden">
+                    <div class="word" id="quiz-question">选择题模式</div>
+                    <div class="plural-indicator" id="quiz-plural-indicator"></div>
+                    <div class="hint" id="quiz-hint">选择正确的答案</div>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- 选项将通过JavaScript动态生成 -->
+                    </div>
+                    <div class="result" id="quiz-result"></div>
+                    <div class="button-group">
+                        <button class="action-btn next-btn" id="quiz-next-btn">下一个</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 定义指定的单复数单词映射（复数+单数）
+        const pluralSingularWords = {
+            "data": { singular: "datum", chinese: "数据", category: "noun", difficulty: "medium" },
+            "bacteria": { singular: "bacterium", chinese: "细菌", category: "noun", difficulty: "medium" },
+            "phenomena": { singular: "phenomenon", chinese: "现象", category: "noun", difficulty: "medium" },
+            "media": { singular: "medium", chinese: "媒体；媒介", category: "noun", difficulty: "medium" },
+            "millennia": { singular: "millennium", chinese: "千年", category: "noun", difficulty: "medium" },
+            "matrices": { singular: "matrix", chinese: "矩阵；基质", category: "noun", difficulty: "hard" }
+        };
+
+        // 构建词汇数据（将所有英文转为小写，并仅为指定单词添加单复数）
+        const vocabularyData = [
+            // 基础词汇（无单复数）
+            { english: "semi-", chinese: "半", category: "prefix", difficulty: "easy", plural: null },
+            { english: "semicircle", chinese: "半圆", category: "prefix", difficulty: "easy", plural: null },
+            { english: "semicutomatic", chinese: "半自动", category: "prefix", difficulty: "easy", plural: null },
+            { english: "semiconductor", chinese: "半导体", category: "prefix", difficulty: "medium", plural: null },
+            { english: "semifinal", chinese: "半决赛", category: "prefix", difficulty: "easy", plural: null },
+            { english: "semiannual", chinese: "半年", category: "prefix", difficulty: "easy", plural: null },
+            { english: "semicolon", chinese: "分号", category: "punctuation", difficulty: "easy", plural: null },
+            { english: "punctuation", chinese: "标点符号", category: "prefix", difficulty: "easy", plural: null },
+            { english: "full stop", chinese: "句号", category: "punctuation", difficulty: "easy", plural: null },
+            { english: "comma", chinese: "逗号", category: "punctuation", difficulty: "easy", plural: null },
+            { english: "colon", chinese: "冒号", category: "punctuation", difficulty: "easy", plural: null },
+            { english: "question mark", chinese: "问号", category: "punctuation", difficulty: "easy", plural: null },
+            { english: "dash", chinese: "破折号", category: "punctuation", difficulty: "easy", plural: null },
+            { english: "slash", chinese: "分号", category: "prefix", difficulty: "easy", plural: null },
+            { english: "bracket", chinese: "括号", category: "prefix", difficulty: "easy", plural: null },
+            { english: "underscore", chinese: "下划线", category: "prefix", difficulty: "easy", plural: null },
+            { english: "hemi-", chinese: "半", category: "prefix", difficulty: "easy", plural: null },
+            { english: "hemicircle", chinese: "半圆形", category: "prefix", difficulty: "easy", plural: null },
+            { english: "hemisphere", chinese: "半球", category: "prefix", difficulty: "easy", plural: null },
+            { english: "sphere", chinese: "球体", category: "prefix", difficulty: "easy", plural: null },
+            { english: "atmosphere", chinese: "大气圈", category: "sphere", difficulty: "medium", plural: null },
+            { english: "hydrosphere", chinese: "水圈", category: "sphere", difficulty: "medium", plural: null },
+            { english: "lithosphere", chinese: "岩石圈", category: "sphere", difficulty: "hard", plural: null },
+            { english: "biosphere", chinese: "生物圈", category: "sphere", difficulty: "medium", plural: null },
+            { english: "specialized", chinese: "专业的", category: "academic", difficulty: "medium", plural: null },
+            { english: "specialize", chinese: "专攻", category: "academic", difficulty: "medium", plural: null },
+            { english: "specializing in", chinese: "专门从事", category: "prefix", difficulty: "easy", plural: null },
+            { english: "specialization", chinese: "专业化", category: "prefix", difficulty: "easy", plural: null },
+            { english: "specialty", chinese: "专业，专长", category: "prefix", difficulty: "easy", plural: null },
+            { english: "industrial", chinese: "工业的", category: "academic", difficulty: "easy", plural: null },
+            { english: "industrialization", chinese: "工业化", category: "academic", difficulty: "medium", plural: null },
+            { english: "urban", chinese: "城市的", category: "academic", difficulty: "easy", plural: null },
+            { english: "urbanization", chinese: "城市化", category: "academic", difficulty: "medium", plural: null },
+            { english: "term", chinese: "学期", category: "prefix", difficulty: "easy", plural: null },
+            { english: "semester", chinese: "一学年两学期", category: "academic", difficulty: "easy", plural: null },
+            { english: "trimester", chinese: "一学年三学期", category: "prefix", difficulty: "easy", plural: null },
+            { english: "terms", chinese: "术语", category: "prefix", difficulty: "easy", plural: null },
+            { english: "terminology", chinese: "术语", category: "academic", difficulty: "medium", plural: null },
+            { english: "terms and conditions", chinese: "条件，条款", category: "prefix", difficulty: "easy", plural: null },
+            { english: "cod", chinese: "化学需氧量", category: "prefix", difficulty: "easy", plural: null },
+            { english: "bod", chinese: "生物化学需氧量", category: "prefix", difficulty: "easy", plural: null },
+            { english: "do", chinese: "溶解氧", category: "prefix", difficulty: "easy", plural: null },
+            { english: "toc", chinese: "总有机碳", category: "prefix", difficulty: "easy", plural: null },
+            { english: "tod", chinese: "总需氧量", category: "prefix", difficulty: "easy", plural: null },
+            { english: "tsp", chinese: "总悬浮颗粒物", category: "prefix", difficulty: "easy", plural: null },
+            { english: "tp", chinese: "总磷", category: "prefix", difficulty: "easy", plural: null },
+            { english: "pops", chinese: "持久性有机污染物", category: "prefix", difficulty: "easy", plural: null },
+            { english: "b.c.(before christ)", chinese: "公元前", category: "abbreviation", difficulty: "easy", plural: null },
+            { english: "a.d.(anno domini)", chinese: "公元", category: "abbreviation", difficulty: "easy", plural: null },
+            { english: "a.m.(ante meridiem)", chinese: "上午", category: "abbreviation", difficulty: "easy", plural: null },
+            { english: "p.m.(post meridiem)", chinese: "下午", category: "abbreviation", difficulty: "easy", plural: null },
+            { english: "c.v.", chinese: "履历", category: "abbreviation", difficulty: "medium", plural: null },
+            { english: "i.e.", chinese: "也就是", category: "abbreviation", difficulty: "medium", plural: null },
+            { english: "e.g.", chinese: "例如", category: "abbreviation", difficulty: "medium", plural: null },
+            { english: "etc.", chinese: "等等，诸如此类", category: "abbreviation", difficulty: "easy", plural: null },
+            { english: "carbon", chinese: "碳", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "hydrogen", chinese: "氢", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "oxygen", chinese: "氧", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "nitrogen", chinese: "氮", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "phosphorus", chinese: "磷", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "sulphur", chinese: "硫", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "organic pollutants", chinese: "有机污染物", category: "prefix", difficulty: "easy", plural: null },
+            { english: "halogen", chinese: "卤素", category: "prefix", difficulty: "easy", plural: null },
+            { english: "fluorine", chinese: "氟", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "chlorine", chinese: "氯", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "bromine", chinese: "溴", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "iodine", chinese: "碘", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "compounds", chinese: "化合物", category: "prefix", difficulty: "easy", plural: null },
+            { english: "heavy metals", chinese: "重金属", category: "prefix", difficulty: "easy", plural: null },
+            { english: "iron", chinese: "铁", category: "chemistry", difficulty: "easy", plural: null },
+            { english: "copper", chinese: "铜", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "aluminium", chinese: "铝", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "lead", chinese: "铅", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "zinc", chinese: "锌", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "chromium", chinese: "铬", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "cadmium", chinese: "镉", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "mercury", chinese: "汞", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "inorganic pollutants", chinese: "无机污染物", category: "prefix", difficulty: "easy", plural: null },
+            { english: "salts", chinese: "盐类", category: "prefix", difficulty: "easy", plural: null },
+            { english: "ion", chinese: "离子", category: "prefix", difficulty: "easy", plural: null },
+            { english: "cation", chinese: "阳离子", category: "prefix", difficulty: "easy", plural: null },
+            { english: "anion", chinese: "阴离子", category: "prefix", difficulty: "easy", plural: null },
+            { english: "sodium", chinese: "钠", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "potassium", chinese: "钾", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "magnesium", chinese: "镁", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "calcium", chinese: "钙", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "chlorine", chinese: "氯", category: "prefix", difficulty: "easy", plural: null },
+            { english: "chloride", chinese: "氯化物", category: "prefix", difficulty: "easy", plural: null },
+            { english: "sodium chloride", chinese: "氯化钠", category: "prefix", difficulty: "easy", plural: null },
+            { english: "carbon monoxide", chinese: "一氧化碳", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "carbon dioxide", chinese: "二氧化碳", category: "chemistry", difficulty: "medium", plural: null },
+            { english: "sodium carbonate", chinese: "碳酸钠", category: "chemistry", difficulty: "hard", plural: null },
+            { english: "january", chinese: "一月", category: "month", difficulty: "easy", plural: null },
+            { english: "february", chinese: "二月", category: "month", difficulty: "easy", plural: null },
+            { english: "march", chinese: "三月", category: "month", difficulty: "easy", plural: null },
+            { english: "april", chinese: "四月", category: "month", difficulty: "easy", plural: null },
+            { english: "may", chinese: "五月", category: "month", difficulty: "easy", plural: null },
+            { english: "june", chinese: "六月", category: "month", difficulty: "easy", plural: null },
+            { english: "july", chinese: "七月", category: "month", difficulty: "easy", plural: null },
+            { english: "august", chinese: "八月", category: "month", difficulty: "easy", plural: null },
+            { english: "september", chinese: "九月", category: "month", difficulty: "easy", plural: null },
+            { english: "october", chinese: "十月", category: "month", difficulty: "easy", plural: null },
+            { english: "november", chinese: "十一月", category: "month", difficulty: "easy", plural: null },
+            { english: "december", chinese: "十二月", category: "month", difficulty: "easy", plural: null },
+            { english: "century", chinese: "世纪", category: "number", difficulty: "easy", plural: null },
+            { english: "centimeter", chinese: "厘米", category: "number", difficulty: "easy", plural: null },
+            { english: "kilogram", chinese: "千克", category: "number", difficulty: "easy", plural: null },
+            { english: "kilometer", chinese: "千米", category: "number", difficulty: "easy", plural: null },
+            { english: "milligram", chinese: "毫克", category: "number", difficulty: "medium", plural: null },
+            { english: "million", chinese: "百万", category: "number", difficulty: "easy", plural: null },
+            { english: "megabyte", chinese: "兆字节", category: "number", difficulty: "easy", plural: null },
+            { english: "megawatt", chinese: "兆瓦特", category: "number", difficulty: "easy", plural: null },
+            { english: "microgram", chinese: "微克", category: "number", difficulty: "easy", plural: null },
+            { english: "microliter", chinese: "微升", category: "number", difficulty: "hard", plural: null },
+            { english: "nanogram", chinese: "纳克", category: "number", difficulty: "hard", plural: null },
+            { english: "nanometer", chinese: "纳米", category: "number", difficulty: "hard", plural: null },
+            { english: "calculation", chinese: "计算", category: "math", difficulty: "easy", plural: null },
+            { english: "calculator", chinese: "计算器", category: "math", difficulty: "easy", plural: null },
+            { english: "addition", chinese: "加法", category: "math", difficulty: "easy", plural: null },
+            { english: "subtraction", chinese: "减法", category: "math", difficulty: "easy", plural: null },
+            { english: "multiplication", chinese: "乘法", category: "math", difficulty: "easy", plural: null },
+            { english: "division", chinese: "除法", category: "math", difficulty: "easy", plural: null },
+            { english: "equals", chinese: "等于", category: "number", difficulty: "hard", plural: null },
+            { english: "extension", chinese: "沿伸，引申", category: "number", difficulty: "hard", plural: null },
+            { english: "expansion", chinese: "扩展", category: "number", difficulty: "hard", plural: null },
+            { english: "natural hazards/disaster/catastrophe", chinese: "自然灾害", category: "number", difficulty: "hard", plural: null },
+            { english: "volcanic eruption", chinese: "火山爆发", category: "disaster", difficulty: "medium", plural: null },
+            { english: "tornado", chinese: "龙卷风", category: "disaster", difficulty: "medium", plural: null },
+            { english: "hurricane", chinese: "飓风", category: "disaster", difficulty: "medium", plural: null },
+            { english: "typhoon", chinese: "台风", category: "disaster", difficulty: "medium", plural: null },
+            { english: "tsunami", chinese: "海啸", category: "disaster", difficulty: "medium", plural: null },
+            { english: "flood", chinese: "洪水", category: "disaster", difficulty: "easy", plural: null },
+            { english: "drought", chinese: "干旱", category: "disaster", difficulty: "easy", plural: null },
+            { english: "sedimentation/deposition", chinese: "沉淀", category: "environment", difficulty: "hard", plural: null },
+            { english: "dissolved", chinese: "溶解的", category: "environment", difficulty: "hard", plural: null },
+            { english: "suspended", chinese: "悬浮的", category: "environment", difficulty: "hard", plural: null },
+            { english: "precipitation", chinese: "沉降", category: "environment", difficulty: "hard", plural: null },
+            { english: "evaporation", chinese: "蒸发", category: "environment", difficulty: "medium", plural: null },
+            { english: "volatilization", chinese: "挥发", category: "environment", difficulty: "medium", plural: null },
+            { english: "transpiration", chinese: "蒸腾", category: "environment", difficulty: "medium", plural: null },
+            { english: "respiration", chinese: "呼吸", category: "environment", difficulty: "medium", plural: null },
+            { english: "environmental behaviors", chinese: "环境行为", category: "environment", difficulty: "medium", plural: null },
+            { english: "effluent", chinese: "出水", category: "environment", difficulty: "hard", plural: null },
+            { english: "influent", chinese: "入水", category: "environment", difficulty: "hard", plural: null },
+            { english: "wastewater", chinese: "废水", category: "environment", difficulty: "medium", plural: null },
+            { english: "treatment", chinese: "处理", category: "environment", difficulty: "easy", plural: null },
+            { english: "discharge", chinese: "排放", category: "environment", difficulty: "medium", plural: null },
+            { english: "emission", chinese: "释放", category: "environment", difficulty: "medium", plural: null },
+            { english: "drinking water", chinese: "饮用水", category: "environment", difficulty: "easy", plural: null },
+            { english: "tap water", chinese: "自来水", category: "environment", difficulty: "easy", plural: null },
+            { english: "source of wastewater", chinese: "污水来源", category: "environment", difficulty: "medium", plural: null },
+            { english: "domestic", chinese: "家庭的", category: "environment", difficulty: "medium", plural: null },
+            { english: "municipal", chinese: "市政的", category: "environment", difficulty: "medium", plural: null },
+            { english: "industrial", chinese: "工业的", category: "environment", difficulty: "medium", plural: null },
+            { english: "sewage", chinese: "下水道污水", category: "environment", difficulty: "medium", plural: null },
+            { english: "sewer", chinese: "下水道", category: "environment", difficulty: "medium", plural: null },
+            { english: "density", chinese: "密度", category: "physics", difficulty: "medium", plural: null },
+            { english: "velocity", chinese: "速度", category: "physics", difficulty: "medium", plural: null },
+            { english: "gravity", chinese: "重力", category: "physics", difficulty: "medium", plural: null },
+            { english: "force", chinese: "力", category: "physics", difficulty: "easy", plural: null },
+            { english: "nitrogen monoxide", chinese: "一氧化氮", category: "physics", difficulty: "easy", plural: null },
+            { english: "nitrogen dioxide", chinese: "二氧化氮", category: "physics", difficulty: "easy", plural: null },
+            { english: "nitrous oxide", chinese: "一氧化二氮（笑气）", category: "physics", difficulty: "easy", plural: null },
+            { english: "ferric", chinese: "铁离子", category: "physics", difficulty: "easy", plural: null },
+            { english: "ferrous", chinese: "亚铁离子", category: "physics", difficulty: "easy", plural: null },
+            { english: "cuprous", chinese: "亚铜离子", category: "physics", difficulty: "easy", plural: null },
+            { english: "cupric", chinese: "铜离子", category: "physics", difficulty: "easy", plural: null },
+            { english: "salts", chinese: "盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "carbon", chinese: "碳", category: "physics", difficulty: "easy", plural: null },
+            { english: "nitrogen", chinese: "氮", category: "physics", difficulty: "easy", plural: null },
+            { english: "phosphorus", chinese: "磷", category: "physics", difficulty: "easy", plural: null },
+            { english: "sulphur", chinese: "硫", category: "physics", difficulty: "easy", plural: null },
+            { english: "carbonate", chinese: "碳酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "sodium carbonate", chinese: "碳酸钠", category: "physics", difficulty: "easy", plural: null },
+            { english: "nitrate", chinese: "硝酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "phosphate", chinese: "磷酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "sulphate", chinese: "硫酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "perchlorate", chinese: "高氯酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "chlorate", chinese: "氯酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "chlorite", chinese: "亚氯酸盐；次氯酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "hypochlorite", chinese: "次氯酸盐", category: "physics", difficulty: "easy", plural: null },
+            { english: "chemistry", chinese: "化学", category: "physics", difficulty: "easy", plural: null },
+            { english: "acid", chinese: "酸", category: "physics", difficulty: "easy", plural: null },
+            { english: "alkali", chinese: "碱", category: "physics", difficulty: "easy", plural: null },
+            { english: "toxin", chinese: "毒性", category: "physics", difficulty: "easy", plural: null },
+            { english: "carbonic", chinese: "碳的", category: "physics", difficulty: "easy", plural: null },
+            { english: "nitric", chinese: "氮的", category: "physics", difficulty: "easy", plural: null },
+            { english: "phosphoric", chinese: "磷的", category: "physics", difficulty: "easy", plural: null },
+            { english: "sulphuric", chinese: "硫的", category: "physics", difficulty: "easy", plural: null },
+            { english: "acidic", chinese: "酸性的", category: "physics", difficulty: "easy", plural: null },
+            { english: "alkaline", chinese: "碱性的", category: "physics", difficulty: "easy", plural: null },
+            { english: "toxic", chinese: "有毒的", category: "physics", difficulty: "easy", plural: null },
+            { english: "acidity", chinese: "酸度；酸性", category: "physics", difficulty: "easy", plural: null },
+            { english: "alkalinity", chinese: "碱度；碱性", category: "physics", difficulty: "easy", plural: null },
+            { english: "toxicity", chinese: "毒性", category: "physics", difficulty: "easy", plural: null },
+            { english: "carbonic acid", chinese: "碳酸", category: "physics", difficulty: "easy", plural: null },
+            { english: "nitric acid", chinese: "硝酸", category: "physics", difficulty: "easy", plural: null },
+            { english: "phosphoric acid", chinese: "磷酸", category: "physics", difficulty: "easy", plural: null },
+            { english: "sulphuric acid", chinese: "硫酸", category: "physics", difficulty: "easy", plural: null },
+            
+            // 添加指定的单复数单词（单数形式）
+            { english: "datum", chinese: "数据", category: "noun", difficulty: "medium", plural: "data" },
+            { english: "bacterium", chinese: "细菌", category: "noun", difficulty: "medium", plural: "bacteria" },
+            { english: "phenomenon", chinese: "现象", category: "noun", difficulty: "medium", plural: "phenomena" },
+            { english: "medium", chinese: "媒体；媒介", category: "noun", difficulty: "medium", plural: "media" },
+            { english: "millennium", chinese: "千年", category: "noun", difficulty: "medium", plural: "millennia" },
+            { english: "matrix", chinese: "矩阵；基质", category: "noun", difficulty: "hard", plural: "matrices" },
+            
+            // 添加指定的单复数单词（复数形式）
+            { english: "data", chinese: "数据", category: "noun", difficulty: "medium", plural: null, singular: "datum" },
+            { english: "bacteria", chinese: "细菌", category: "noun", difficulty: "medium", plural: null, singular: "bacterium" },
+            { english: "phenomena", chinese: "现象", category: "noun", difficulty: "medium", plural: null, singular: "phenomenon" },
+            { english: "media", chinese: "媒体；媒介", category: "noun", difficulty: "medium", plural: null, singular: "medium" },
+            { english: "millennia", chinese: "千年", category: "noun", difficulty: "medium", plural: null, singular: "millennium" },
+            { english: "matrices", chinese: "矩阵；基质", category: "noun", difficulty: "hard", plural: null, singular: "matrix" }
+        ];
+
+        // 应用状态管理
+        const appState = {
+            currentMode: 'cn-to-en',
+            currentDifficulty: 'all',
+            includePlurals: true,
+            showPluralHint: false,
+            currentWordIndex: -1,
+            currentWord: null,
+            usingPlural: false,
+            totalWords: vocabularyData.length,
+            masteredWords: 0,
+            todayCount: 0,
+            correctAnswers: 0,
+            totalAnswers: 0,
+            filteredWords: vocabularyData
+        };
+
+        // DOM 元素
+        const elements = {
+            modeBtns: document.querySelectorAll('.mode-btn'),
+            difficultyBtns: document.querySelectorAll('.difficulty-btn'),
+            pluralToggle: document.getElementById('plural-toggle'),
+            showPluralHintToggle: document.getElementById('show-plural-hint'),
+            totalWordsEl: document.getElementById('total-words'),
+            masteredWordsEl: document.getElementById('mastered-words'),
+            todayCountEl: document.getElementById('today-count'),
+            accuracyEl: document.getElementById('accuracy'),
+            progressFill: document.getElementById('progress-fill'),
+            progressText: document.getElementById('progress-text'),
+            wordList: document.getElementById('word-list'),
+            studyModeTitle: document.getElementById('study-mode-title'),
+            translationMode: document.getElementById('translation-mode'),
+            flashcardMode: document.getElementById('flashcard-mode'),
+            quizMode: document.getElementById('quiz-mode'),
+            questionWord: document.getElementById('question-word'),
+            pluralIndicator: document.getElementById('plural-indicator'),
+            hintText: document.getElementById('hint-text'),
+            answerInput: document.getElementById('answer-input'),
+            submitBtn: document.getElementById('submit-btn'),
+            hintBtn: document.getElementById('hint-btn'),
+            nextBtn: document.getElementById('next-btn'),
+            resultMessage: document.getElementById('result-message'),
+            flashcard: document.getElementById('flashcard'),
+            flashcardFront: document.getElementById('flashcard-front'),
+            flashcardBack: document.getElementById('flashcard-back'),
+            flashcardPluralIndicator: document.getElementById('flashcard-plural-indicator'),
+            flashcardHint: document.getElementById('flashcard-hint'),
+            flashcardHintBtn: document.getElementById('flashcard-hint-btn'),
+            flashcardNextBtn: document.getElementById('flashcard-next-btn'),
+            quizQuestion: document.getElementById('quiz-question'),
+            quizPluralIndicator: document.getElementById('quiz-plural-indicator'),
+            quizHint: document.getElementById('quiz-hint'),
+            quizOptions: document.getElementById('quiz-options'),
+            quizResult: document.getElementById('quiz-result'),
+            quizNextBtn: document.getElementById('quiz-next-btn')
+        };
+
+        // 初始化应用
+        function initApp() {
+            // 设置初始值
+            elements.totalWordsEl.textContent = appState.totalWords;
+            updateStats();
+            
+            // 生成词汇列表
+            generateWordList();
+            
+            // 添加事件监听器
+            setupEventListeners();
+            
+            // 初始加载第一个单词
+            loadNextWord();
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 模式切换
+            elements.modeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    elements.modeBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    appState.currentMode = btn.dataset.mode;
+                    switchMode(appState.currentMode);
+                    loadNextWord();
+                });
+            });
+            
+            // 难度切换
+            elements.difficultyBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    elements.difficultyBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    appState.currentDifficulty = btn.dataset.difficulty;
+                    filterWords();
+                    loadNextWord();
+                });
+            });
+            
+            // 单复数设置切换
+            elements.pluralToggle.addEventListener('change', (e) => {
+                appState.includePlurals = e.target.checked;
+                loadNextWord();
+            });
+            
+            // 单复数提示切换
+            elements.showPluralHintToggle.addEventListener('change', (e) => {
+                appState.showPluralHint = e.target.checked;
+                updatePluralIndicator();
+            });
+            
+            // 翻译模式按钮
+            elements.submitBtn.addEventListener('click', checkAnswer);
+            elements.hintBtn.addEventListener('click', showHint);
+            elements.nextBtn.addEventListener('click', loadNextWord);
+            
+            // 闪卡模式
+            elements.flashcard.addEventListener('click', flipFlashcard);
+            elements.flashcardHintBtn.addEventListener('click', showFlashcardHint);
+            elements.flashcardNextBtn.addEventListener('click', loadNextWord);
+            
+            // 选择题模式
+            elements.quizNextBtn.addEventListener('click', loadNextWord);
+            
+            // 回车键提交答案
+            elements.answerInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !elements.submitBtn.disabled) {
+                    checkAnswer();
+                }
+            });
+        }
+
+        // 切换学习模式
+        function switchMode(mode) {
+            // 隐藏所有模式
+            elements.translationMode.classList.add('hidden');
+            elements.flashcardMode.classList.add('hidden');
+            elements.quizMode.classList.add('hidden');
+            
+            // 显示当前模式
+            switch(mode) {
+                case 'cn-to-en':
+                    elements.translationMode.classList.remove('hidden');
+                    elements.studyModeTitle.textContent = '中文 → 英文';
+                    break;
+                case 'en-to-cn':
+                    elements.translationMode.classList.remove('hidden');
+                    elements.studyModeTitle.textContent = '英文 → 中文';
+                    break;
+                case 'flashcard':
+                    elements.flashcardMode.classList.remove('hidden');
+                    elements.studyModeTitle.textContent = '闪卡模式';
+                    break;
+                case 'quiz':
+                    elements.quizMode.classList.remove('hidden');
+                    elements.studyModeTitle.textContent = '选择题模式';
+                    break;
+            }
+        }
+
+        // 根据难度过滤单词
+        function filterWords() {
+            if (appState.currentDifficulty === 'all') {
+                appState.filteredWords = vocabularyData;
+            } else {
+                appState.filteredWords = vocabularyData.filter(word => 
+                    word.difficulty === appState.currentDifficulty
+                );
+            }
+            appState.totalWords = appState.filteredWords.length;
+            elements.totalWordsEl.textContent = appState.totalWords;
+            generateWordList();
+        }
+
+        // 生成词汇列表
+        function generateWordList() {
+            elements.wordList.innerHTML = '';
+            
+            appState.filteredWords.forEach(word => {
+                const wordItem = document.createElement('div');
+                wordItem.className = 'word-item';
+                
+                const englishPart = document.createElement('div');
+                englishPart.className = 'word-en';
+                englishPart.textContent = word.english;
+                
+                // 显示单复数信息（仅针对指定单词）
+                if (word.plural || word.singular) {
+                    const formPart = document.createElement('div');
+                    formPart.className = 'word-plural';
+                    if (word.plural) {
+                        formPart.textContent = `复数: ${word.plural}`;
+                    } else if (word.singular) {
+                        formPart.textContent = `单数: ${word.singular}`;
+                    }
+                    englishPart.appendChild(formPart);
+                }
+                
+                const chinesePart = document.createElement('div');
+                chinesePart.className = 'word-cn';
+                chinesePart.textContent = word.chinese;
+                
+                wordItem.appendChild(englishPart);
+                wordItem.appendChild(chinesePart);
+                elements.wordList.appendChild(wordItem);
+            });
+        }
+
+        // 加载下一个单词
+        function loadNextWord() {
+            if (appState.filteredWords.length === 0) return;
+            
+            // 重置UI状态
+            resetUI();
+            
+            // 随机选择一个单词
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * appState.filteredWords.length);
+            } while (randomIndex === appState.currentWordIndex && appState.filteredWords.length > 1);
+            
+            appState.currentWordIndex = randomIndex;
+            appState.currentWord = appState.filteredWords[randomIndex];
+            
+            // 仅对指定单词决定是否使用复数形式
+            appState.usingPlural = appState.includePlurals && 
+                                 appState.currentWord.plural && 
+                                 Object.keys(pluralSingularWords).includes(appState.currentWord.english) &&
+                                 Math.random() > 0.5;
+            
+            // 根据当前模式显示单词
+            displayWordForCurrentMode();
+            
+            // 更新单复数指示器
+            updatePluralIndicator();
+            
+            // 启用输入
+            elements.answerInput.disabled = false;
+            elements.submitBtn.disabled = false;
+            elements.answerInput.focus();
+        }
+
+        // 根据当前模式显示单词
+        function displayWordForCurrentMode() {
+            const word = appState.currentWord;
+            const displayWord = appState.usingPlural && word.plural ? word.plural : word.english;
+            
+            switch(appState.currentMode) {
+                case 'cn-to-en':
+                    elements.questionWord.textContent = word.chinese;
+                    elements.hintText.textContent = '';
+                    break;
+                case 'en-to-cn':
+                    elements.questionWord.textContent = displayWord;
+                    elements.hintText.textContent = '';
+                    break;
+                case 'flashcard':
+                    elements.flashcardFront.textContent = displayWord;
+                    elements.flashcardBack.textContent = word.chinese;
+                    elements.flashcard.classList.remove('flipped');
+                    elements.flashcardHint.textContent = '点击卡片翻转查看释义';
+                    break;
+                case 'quiz':
+                    elements.quizQuestion.textContent = word.chinese;
+                    elements.quizHint.textContent = '选择正确的英文翻译';
+                    generateQuizOptions();
+                    break;
+            }
+        }
+
+        // 更新单复数指示器
+        function updatePluralIndicator() {
+            // 仅对指定单词显示单复数提示
+            const isTargetWord = appState.currentWord && 
+                                (appState.currentWord.plural || appState.currentWord.singular);
+                                
+            const showIndicator = appState.showPluralHint && isTargetWord;
+                                 
+            if (showIndicator) {
+                if (appState.currentWord.plural) {
+                    elements.pluralIndicator.textContent = '（单数形式，复数：' + appState.currentWord.plural + '）';
+                    elements.flashcardPluralIndicator.textContent = '（单数形式，复数：' + appState.currentWord.plural + '）';
+                    elements.quizPluralIndicator.textContent = '（单数形式，复数：' + appState.currentWord.plural + '）';
+                } else if (appState.currentWord.singular) {
+                    elements.pluralIndicator.textContent = '（复数形式，单数：' + appState.currentWord.singular + '）';
+                    elements.flashcardPluralIndicator.textContent = '（复数形式，单数：' + appState.currentWord.singular + '）';
+                    elements.quizPluralIndicator.textContent = '（复数形式，单数：' + appState.currentWord.singular + '）';
+                }
+            } else {
+                elements.pluralIndicator.textContent = '';
+                elements.flashcardPluralIndicator.textContent = '';
+                elements.quizPluralIndicator.textContent = '';
+            }
+        }
+
+        // 生成选择题选项
+        function generateQuizOptions() {
+            elements.quizOptions.innerHTML = '';
+            const correctAnswer = appState.usingPlural && appState.currentWord.plural 
+                                ? appState.currentWord.plural 
+                                : appState.currentWord.english;
+            
+            // 收集可能的干扰项
+            const allOptions = [correctAnswer];
+            const otherWords = vocabularyData.filter(word => 
+                word !== appState.currentWord && 
+                word.english !== correctAnswer && 
+                (word.plural ? word.plural !== correctAnswer : true)
+            );
+            
+            // 随机选择3个干扰项
+            while (allOptions.length < 4 && otherWords.length > 0) {
+                const randomIndex = Math.floor(Math.random() * otherWords.length);
+                const randomWord = otherWords[randomIndex];
+                
+                // 仅对指定单词随机选择单复数形式
+                let optionText = randomWord.english;
+                if (randomWord.plural && Object.keys(pluralSingularWords).includes(randomWord.english) && Math.random() > 0.5) {
+                    optionText = randomWord.plural;
+                } else if (randomWord.singular && Object.values(pluralSingularWords).some(w => w.singular === randomWord.english) && Math.random() > 0.5) {
+                    optionText = randomWord.singular;
+                }
+                
+                if (!allOptions.includes(optionText)) {
+                    allOptions.push(optionText);
+                }
+                
+                otherWords.splice(randomIndex, 1);
+            }
+            
+            // 打乱选项顺序
+            shuffleArray(allOptions);
+            
+            // 创建选项元素
+            allOptions.forEach(option => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'quiz-option';
+                optionEl.textContent = option;
+                optionEl.dataset.correct = option === correctAnswer;
+                
+                optionEl.addEventListener('click', () => {
+                    checkQuizAnswer(optionEl);
+                });
+                
+                elements.quizOptions.appendChild(optionEl);
+            });
+        }
+
+        // 检查翻译答案
+        function checkAnswer() {
+            const userAnswer = elements.answerInput.value.trim().toLowerCase();
+            const correctAnswer = appState.usingPlural && appState.currentWord.plural 
+                                ? appState.currentWord.plural 
+                                : appState.currentWord.english;
+            
+            // 检查答案（支持单复数互通，例如输入datum也能匹配data）
+            let isCorrect = userAnswer === correctAnswer;
+            if (!isCorrect && appState.currentWord) {
+                // 单数输入匹配复数答案
+                if (appState.currentWord.singular && userAnswer === appState.currentWord.singular && correctAnswer === appState.currentWord.english) {
+                    isCorrect = true;
+                }
+                // 复数输入匹配单数答案
+                else if (appState.currentWord.plural && userAnswer === appState.currentWord.plural && correctAnswer === appState.currentWord.english) {
+                    isCorrect = true;
+                }
+            }
+            
+            // 更新统计
+            appState.totalAnswers++;
+            if (isCorrect) {
+                appState.correctAnswers++;
+                appState.masteredWords++;
+                appState.todayCount++;
+            }
+            
+            // 显示结果
+            showResult(isCorrect, correctAnswer);
+            updateStats();
+            
+            // 禁用提交按钮，启用下一个按钮
+            elements.submitBtn.disabled = true;
+            elements.nextBtn.disabled = false;
+        }
+
+        // 检查选择题答案
+        function checkQuizAnswer(optionEl) {
+            // 禁用所有选项
+            const allOptions = elements.quizOptions.querySelectorAll('.quiz-option');
+            allOptions.forEach(option => {
+                option.removeEventListener('click', () => {});
+                option.style.pointerEvents = 'none';
+            });
+            
+            // 检查答案
+            const isCorrect = optionEl.dataset.correct === 'true';
+            
+            // 更新样式
+            if (isCorrect) {
+                optionEl.classList.add('correct-answer');
+            } else {
+                optionEl.classList.add('wrong-answer');
+                // 显示正确答案
+                allOptions.forEach(option => {
+                    if (option.dataset.correct === 'true') {
+                        option.classList.add('correct-answer');
+                    }
+                });
+            }
+            
+            // 更新统计
+            appState.totalAnswers++;
+            if (isCorrect) {
+                appState.correctAnswers++;
+                appState.masteredWords++;
+                appState.todayCount++;
+            }
+            
+            // 显示结果
+            elements.quizResult.textContent = isCorrect ? '正确！' : '不正确，再试一次！';
+            elements.quizResult.className = `result ${isCorrect ? 'correct' : 'incorrect'}`;
+            elements.quizResult.style.display = 'block';
+            
+            updateStats();
+            
+            // 启用下一个按钮
+            elements.quizNextBtn.disabled = false;
+        }
+
+        // 显示提示
+        function showHint() {
+            const word = appState.currentWord;
+            const correctAnswer = appState.usingPlural && word.plural ? word.plural : word.english;
+            
+            // 显示第一个字母作为提示
+            elements.hintText.textContent = `提示: 以 "${correctAnswer.charAt(0)}" 开头`;
+            
+            // 对指定单词额外显示单复数提示
+            if (word.plural || word.singular) {
+                if (word.plural) {
+                    elements.hintText.textContent += ` (复数形式: ${word.plural})`;
+                } else if (word.singular) {
+                    elements.hintText.textContent += ` (单数形式: ${word.singular})`;
+                }
+            }
+        }
+
+        // 显示闪卡提示
+        function showFlashcardHint() {
+            const word = appState.currentWord;
+            elements.flashcardHint.textContent = `提示: 中文意思以 "${word.chinese.charAt(0)}" 开头`;
+            
+            // 对指定单词额外显示单复数提示
+            if (word.plural || word.singular) {
+                if (word.plural) {
+                    elements.flashcardHint.textContent += ` (复数形式: ${word.plural})`;
+                } else if (word.singular) {
+                    elements.flashcardHint.textContent += ` (单数形式: ${word.singular})`;
+                }
+            }
+        }
+
+        // 翻转闪卡
+        function flipFlashcard() {
+            elements.flashcard.classList.toggle('flipped');
+        }
+
+        // 显示结果
+        function showResult(isCorrect, correctAnswer) {
+            let resultText = isCorrect 
+                ? `正确！答案是 ${correctAnswer}` 
+                : `不正确。正确答案是 ${correctAnswer}`;
+            
+            // 对指定单词显示单复数补充信息
+            if (appState.currentWord && (appState.currentWord.plural || appState.currentWord.singular)) {
+                if (appState.currentWord.plural) {
+                    resultText += ` (复数形式: ${appState.currentWord.plural})`;
+                } else if (appState.currentWord.singular) {
+                    resultText += ` (单数形式: ${appState.currentWord.singular})`;
+                }
+            }
+            
+            elements.resultMessage.textContent = resultText;
+            elements.resultMessage.className = `result ${isCorrect ? 'correct' : 'incorrect'}`;
+            elements.resultMessage.style.display = 'block';
+        }
+
+        // 重置UI状态
+        function resetUI() {
+            elements.answerInput.value = '';
+            elements.resultMessage.style.display = 'none';
+            elements.quizResult.style.display = 'none';
+            elements.nextBtn.disabled = true;
+            elements.quizNextBtn.disabled = true;
+        }
+
+        // 更新统计信息
+        function updateStats() {
+            elements.masteredWordsEl.textContent = appState.masteredWords;
+            elements.todayCountEl.textContent = appState.todayCount;
+            
+            // 计算正确率
+            const accuracy = appState.totalAnswers > 0 
+                ? Math.round((appState.correctAnswers / appState.totalAnswers) * 100) 
+                : 0;
+            elements.accuracyEl.textContent = `${accuracy}%`;
+            
+            // 更新进度条
+            const progress = appState.totalWords > 0 
+                ? Math.round((appState.masteredWords / appState.totalWords) * 100) 
+                : 0;
+            elements.progressFill.style.width = `${progress}%`;
+            elements.progressText.textContent = `${progress}% 已掌握`;
+        }
+
+        // 打乱数组顺序
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
